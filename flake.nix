@@ -109,7 +109,7 @@
         wallpaper = ./files/wallpaper.jpg;
         email = "jrodriguezrpo@pm.me";
         fullName = "Julian Rodriguez";
-        gitKey = "1A72119A";
+        gitKey = "86D656A8DE022933";
         name = "julian";
       };
     };
