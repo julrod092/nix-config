@@ -27,6 +27,7 @@ in {
         treefmt
         unstable.devenv
         smithy-cli
+        python315
         unstable.vscode
         unstable.pi-coding-agent
         unstable.opencode
@@ -43,7 +44,6 @@ in {
       ++ lib.lists.optionals (!isDarwin) [
         codecrafters-cli
         nodejs_26
-        python315
       ];
 
     home.file = {
