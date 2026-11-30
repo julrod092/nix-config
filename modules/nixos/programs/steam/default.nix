@@ -7,9 +7,21 @@
     unstable.heroic
   ];
 
-  programs.gamemode.enable = true;
-  programs.steam = {
-    enable = true;
-    gamescopeSession.enable = true;
+  programs = {
+    gamemode.enable = true;
+    steam = {
+      enable = true;
+      gamescopeSession.enable = true;
+    };
+
+    appimage = {
+      enable = true;
+      binfmt = true;
+      package = pkgs.unstable.appimage-run.override {
+        extraPkgs = pkgs: [
+          pkgs.bubblewrap
+        ];
+      };
+    };
   };
 }
