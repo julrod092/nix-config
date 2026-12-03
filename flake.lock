@@ -1,22 +1,5 @@
 {
   "nodes": {
-    "agent-shell": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1789763612,
-        "narHash": "sha256-sOPrQ96XwcCwD8XkOlLaIz7xnfyume3h5lHTp5aVPZ0=",
-        "owner": "kdoomsday",
-        "repo": "agent-shell",
-        "rev": "959ba6ce3866d90c10423a6e9998ea630f446183",
-        "type": "github"
-      },
-      "original": {
-        "owner": "kdoomsday",
-        "repo": "agent-shell",
-        "rev": "959ba6ce3866d90c10423a6e9998ea630f446183",
-        "type": "github"
-      }
-    },
     "arctis-sound-manager": {
       "inputs": {
         "nixpkgs": [
@@ -36,6 +19,23 @@
         "dir": "nix",
         "owner": "loteran",
         "repo": "Arctis-Sound-Manager",
+        "type": "github"
+      }
+    },
+    "brew-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795051546,
+        "narHash": "sha256-8qp8StbMuOtXNqnfLa2ABjB+pIdHJBax5LJCs2eMhKQ=",
+        "owner": "Homebrew",
+        "repo": "brew",
+        "rev": "3e47189a707c739ee1278a28a3b845f5834574e6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Homebrew",
+        "ref": "7.0.15",
+        "repo": "brew",
         "type": "github"
       }
     },
@@ -203,6 +203,38 @@
         "type": "github"
       }
     },
+    "homebrew-cask": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796300866,
+        "narHash": "sha256-5r5bnTfzDvMRva+Ykf544EhlKENe17d7B42J+dQyudY=",
+        "owner": "homebrew",
+        "repo": "homebrew-cask",
+        "rev": "163cbd6496c85864dfa60696891d703bf217308c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "homebrew",
+        "repo": "homebrew-cask",
+        "type": "github"
+      }
+    },
+    "homebrew-core": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796308167,
+        "narHash": "sha256-NEkBJWtj6uMbzg9Wc9+x6UQz6uakehY33SrI+vEEAEs=",
+        "owner": "homebrew",
+        "repo": "homebrew-core",
+        "rev": "f6756233548a445fef7a08dfbf48aeb253f33afa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "homebrew",
+        "repo": "homebrew-core",
+        "type": "github"
+      }
+    },
     "niri": {
       "inputs": {
         "niri-stable": "niri-stable",
@@ -261,6 +293,24 @@
         "type": "github"
       }
     },
+    "nix-homebrew": {
+      "inputs": {
+        "brew-src": "brew-src"
+      },
+      "locked": {
+        "lastModified": 1795755327,
+        "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA=",
+        "owner": "zhaofengli",
+        "repo": "nix-homebrew",
+        "rev": "b279e781fbfede43b2b20e7278cf3c5312ca3301",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zhaofengli",
+        "repo": "nix-homebrew",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796541329,
@@ -272,6 +322,22 @@
       "original": {
         "type": "tarball",
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+      }
+    },
+    "nixpkgs-nodejs24": {
+      "locked": {
+        "lastModified": 1768383216,
+        "narHash": "sha256-LxC9/3ucijXXWOI/WtsuSBpHHQBoXKEuStQtUfgcZ1c=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "5d5288fa1b2665243a1fd5dd99703077d25d4218",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "5d5288fa1b2665243a1fd5dd99703077d25d4218",
+        "type": "github"
       }
     },
     "nixpkgs-stable": {
@@ -422,7 +488,6 @@
     },
     "root": {
       "inputs": {
-        "agent-shell": "agent-shell",
         "arctis-sound-manager": "arctis-sound-manager",
         "catppuccin": "catppuccin",
         "darwin": "darwin",
@@ -430,12 +495,17 @@
         "hardware": "hardware",
         "herdr": "herdr",
         "home-manager": "home-manager",
+        "homebrew-cask": "homebrew-cask",
+        "homebrew-core": "homebrew-core",
         "niri": "niri",
+        "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_2",
+        "nixpkgs-nodejs24": "nixpkgs-nodejs24",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
         "noctalia": "noctalia",
         "sops-nix": "sops-nix",
+        "spacemacs": "spacemacs",
         "zen-browser": "zen-browser"
       }
     },
@@ -477,6 +547,23 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "spacemacs": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1782449399,
+        "narHash": "sha256-4nF8LMfAwN66a5JAgC2inhFgzW3m/oHFATlm1F6f+tE=",
+        "owner": "syl20bnr",
+        "repo": "spacemacs",
+        "rev": "a34310ecbbb85fa9a125caee8fba227af1f94fcf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "syl20bnr",
+        "repo": "spacemacs",
+        "rev": "a34310ecbbb85fa9a125caee8fba227af1f94fcf",
         "type": "github"
       }
     },

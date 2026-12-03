@@ -32,6 +32,10 @@ in {
         appcleaner
         unstable.zoom-us
         unstable.google-chrome
+        brave
+        mos
+        iina
+        vlc-bin
       ]
       ++ lib.lists.optionals (!isDarwin) [
         pavucontrol

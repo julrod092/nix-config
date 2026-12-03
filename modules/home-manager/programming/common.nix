@@ -2,6 +2,7 @@
   pkgs,
   lib,
   config,
+  inputs,
   ...
 }: let
   cfg = config.nh.programming;
@@ -21,13 +22,11 @@ in {
         taplo
         vscode-langservers-extracted
         yaml-language-server
-        python3Packages.python-lsp-server
         yamlfmt
         yamllint
         treefmt
         unstable.devenv
         smithy-cli
-        python315
         unstable.vscode
         unstable.pi-coding-agent
         unstable.opencode
@@ -38,7 +37,7 @@ in {
         colima
         docker
         docker-compose
-        (expected-rev "5d5288fa1b2665243a1fd5dd99703077d25d4218" "${pkgs.stdenv.hostPlatform.system}").nodejs_24
+        inputs.nixpkgs-nodejs24.legacyPackages.${pkgs.stdenv.hostPlatform.system}.nodejs_24
         unstable.awscli2
       ]
       ++ lib.lists.optionals (!isDarwin) [

@@ -9,7 +9,8 @@
    dotspacemacs-ask-for-lazy-installation t
    dotspacemacs-configuration-layer-path '()
    dotspacemacs-configuration-layers
-   '((typescript :variables
+   '(html
+     (typescript :variables
                  typescript-backend 'lsp)
      (javascript :variables
                  javascript-backend 'lsp)
@@ -19,9 +20,9 @@
           ;; Avoid loading every bundled language client on the first LSP
           ;; buffer: native library loading blocks the macOS GUI thread.
           lsp-client-packages '(lsp-bash lsp-css lsp-eslint lsp-go lsp-golangci-lint
-                                lsp-javascript lsp-json lsp-marksman lsp-metals
-                                lsp-nix lsp-pylsp lsp-pyright lsp-python-ty
-                                lsp-rust lsp-toml lsp-yaml)
+                                         lsp-javascript lsp-json lsp-marksman lsp-metals
+                                         lsp-nix lsp-pylsp lsp-pyright lsp-python-ty
+                                         lsp-rust lsp-toml lsp-yaml)
           lsp-enable-file-watchers nil
           ;; Nix supplies language servers. The built-in downloader uses Lisp
           ;; threads and can deadlock Cocoa while fetching a missing server.
@@ -35,14 +36,23 @@
      tree-sitter
      themes-megapack
      version-control
-     markdown
+     (markdown :variables
+               markdown-command (concat "pandoc -f gfm -t html5 --standalone --highlight-style=pygments --mathjax"
+                                        " --include-in-header="
+                                        (shell-quote-argument
+                                         (expand-file-name "markdown-mermaid-header.html" user-emacs-directory)))
+               markdown-live-preview-engine 'eww
+               markdown-live-preview-delete-export 'delete-on-export
+               markdown-asymmetric-header t
+               markdown-hide-urls t
+               markdown-fontify-code-blocks-natively t
+               markdown-enable-math t)
      toml
      llm-client
      mermaid
      multiple-cursors
      (python :variables python-lsp-server 'pylsp)
      spacemacs-org
-     agent-shell
      restclient
      (unicode-fonts :variables unicode-fonts-enable-ligatures t)
      (auto-completion :variables
@@ -77,10 +87,9 @@
             shell-default-term-shell (or (getenv "SPACEMACS_SHELL") (getenv "SHELL"))
             shell-default-shell 'vterm))
    dotspacemacs-additional-packages '(envrc logview smithy-mode exec-path-from-shell popper)
-   dotspacemacs-frozen-packages '()
+   dotspacemacs-frozen-packages '(vterm)
    dotspacemacs-excluded-packages '()
-   dotspacemacs-install-packages 'used-only)
-  (nh/emacs-apply-nix-package-policy))
+   dotspacemacs-install-packages 'used-only))
 
 (defun dotspacemacs/init ()
   "Initialize Spacemacs settings."
@@ -138,15 +147,14 @@
 
 (defun dotspacemacs/user-init ()
   "Initialize user settings before packages load."
-  (load (expand-file-name "nix-packages.el" user-emacs-directory) nil t)
-  (load (expand-file-name "nix-lsp.el" user-emacs-directory) nil t)
   (when (eq system-type 'darwin)
     ;; The default uses half the CPU cores; package loading otherwise starts
     ;; several native-compilation workers at once, including when opening files.
-    (setq native-comp-async-jobs-number 1)
-    ;; A login shell supplies the Nix PATH without interactive Zsh plugins,
-    ;; completion initialization, and gpg-agent startup blocking the GUI.
-    (setq exec-path-from-shell-arguments '("-l")))
+    (setq native-comp-async-jobs-number 1))
+  ;; A login shell supplies the Nix PATH without interactive Zsh plugins,
+  ;; completion initialization, and gpg-agent startup blocking the GUI.
+  (setq exec-path-from-shell-arguments '("-l")
+        exec-path-from-shell-variables '("PATH" "MANPATH" "JAVA_HOME" "SPACEMACS_SHELL"))
   (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
   (when (file-exists-p custom-file)
     (load custom-file))
@@ -154,55 +162,12 @@
   (when (fboundp 'horizontal-scroll-bar-mode)
     (horizontal-scroll-bar-mode -1)))
 
-(defvar exec-path-from-shell-arguments)
-(defvar exec-path-from-shell-shell-name)
-
-(defun nh/emacs-initialize-environment ()
-  "Import a global GUI environment without overwriting project-local values."
-  (when (display-graphic-p)
-    (require 'exec-path-from-shell)
-    (let* ((process-environment (default-value 'process-environment))
-           (exec-path (default-value 'exec-path))
-           (exec-path-from-shell-arguments '("-l"))
-           (exec-path-from-shell-shell-name (getenv "SPACEMACS_SHELL")))
-      (exec-path-from-shell-initialize)
-      (setq-default process-environment process-environment exec-path exec-path))))
-
-(defvar-local nh/emacs-go-diagnostics-state nil)
-
-(defun nh/emacs-go-lint-availability ()
-  "Use golangci-lint only when the current project's environment supplies it."
-  (setq-local go-use-golangci-lint (and (executable-find "golangci-lint") t))
-  (when (eq (bound-and-true-p go-backend) 'lsp)
-    (require 'lsp-diagnostics)
-    (let ((previous lsp-diagnostics-provider))
-      (cond
-       (go-use-golangci-lint
-        (unless nh/emacs-go-diagnostics-state
-          (setq-local nh/emacs-go-diagnostics-state
-                      (cons (local-variable-p 'lsp-diagnostics-provider)
-                            lsp-diagnostics-provider)))
-        (setq-local lsp-diagnostics-provider :none))
-       (nh/emacs-go-diagnostics-state
-        (if (car nh/emacs-go-diagnostics-state)
-            (setq-local lsp-diagnostics-provider (cdr nh/emacs-go-diagnostics-state))
-          (kill-local-variable 'lsp-diagnostics-provider))
-        (setq-local nh/emacs-go-diagnostics-state nil)))
-      (when (and (not (eq previous lsp-diagnostics-provider))
-                 (bound-and-true-p lsp-diagnostics-mode))
-        (lsp-diagnostics-mode -1)
-        (lsp-diagnostics-mode +1)))))
-
-(defun nh/emacs-envrc-updated (buffer _result)
-  "Recheck Go tooling after envrc applies or removes a buffer's environment."
-  (when (buffer-live-p buffer)
-    (with-current-buffer buffer
-      (when (derived-mode-p 'go-mode)
-        (nh/emacs-go-lint-availability)))))
-
 (defun dotspacemacs/user-config ()
   "Configure user settings after packages load."
-  (nh/emacs-initialize-environment)
+  ;; Language servers and toolchains come from the Home Manager profile; project
+  ;; specific versions come from direnv/devenv through `envrc' below.
+  (when (display-graphic-p)
+    (exec-path-from-shell-initialize))
   (setq-default fill-column 100)
   (setq lsp-nix-nil-formatter ["alejandra-stdin"]
         lsp-nix-nil-auto-eval-inputs nil
@@ -215,11 +180,12 @@
     (setq lsp-disabled-clients (cons 'nixd-lsp (remove 'nixd-lsp lsp-disabled-clients)))
     (require 'lsp-toml)
     (require 'lsp-marksman))
+  (with-eval-after-load 'lsp-metals
+    (setq lsp-metals-server-command "metals")
+    (lsp-dependency 'metals '(:system "metals")))
   (use-package envrc
     :demand t
-    :config
-    (advice-add 'envrc--apply :after #'nh/emacs-envrc-updated)
-    (envrc-global-mode +1))
+    :config (envrc-global-mode +1))
   (with-eval-after-load 'scala-mode
     (remove-hook 'scala-mode-hook #'lsp)
     (add-hook 'scala-mode-hook #'lsp-deferred t))
@@ -228,7 +194,6 @@
       (nerd-icons-set-font)))
   (add-hook 'toml-mode-hook #'lsp-deferred)
   (add-hook 'markdown-mode-hook #'lsp-deferred)
-  (add-hook 'go-mode-local-vars-hook #'nh/emacs-go-lint-availability)
   (with-eval-after-load 'vterm
     (setq vterm-max-scrollback 10000
           vterm-buffer-name-string "vterm %s")
