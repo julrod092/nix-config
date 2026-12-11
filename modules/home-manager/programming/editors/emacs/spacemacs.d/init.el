@@ -9,7 +9,8 @@
    dotspacemacs-ask-for-lazy-installation t
    dotspacemacs-configuration-layer-path '()
    dotspacemacs-configuration-layers
-   '(html
+   '(sql
+     html
      (typescript :variables
                  typescript-backend 'lsp)
      (javascript :variables
