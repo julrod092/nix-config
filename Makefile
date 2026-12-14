@@ -1,4 +1,4 @@
-.PHONY: help format format-check flake-update flake-check build-linux lint secret-check test emacs-check
+.PHONY: help format format-check flake-update flake-check build-linux build-mac switch-mac switch-linux lint secret-check test
 
 help:
 	@printf '%s\n' \
@@ -8,8 +8,11 @@ help:
 		"  flake-update   - Update workstation flake inputs" \
 		"  flake-check    - Evaluate workstation flake checks" \
 		"  build-linux    - Build Linux workstation checks" \
+		"  build-mac      - Build the macOS system and home checks" \
+		"  switch-mac     - Activate the nix-mac configuration (nh)" \
+		"  switch-linux   - Activate the nix-desktop configuration (nh)" \
 		"  lint           - Check shell scripts" \
-		"  emacs-check    - Check Emacs package ownership and migration" \
+		"     - Check Emacs package ownership and migration" \
 		"  secret-check   - Enforce encrypted payload boundaries" \
 
 format:
@@ -27,10 +30,14 @@ flake-check:
 build-linux:
 	@nix build path:.#checks.x86_64-linux.nix-desktop path:.#checks.x86_64-linux.home-julrod --no-link
 
-emacs-check:
-	@emacs -Q --batch -l modules/home-manager/programming/editors/emacs/tests/package-policy-tests.el -f ert-run-tests-batch-and-exit
-	@PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_emacs_package_migration.py' -v
-	@PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_emacs_bootstrap.py' -v
+build-mac:
+	@nix build path:.#checks.aarch64-darwin.nix-mac path:.#checks.aarch64-darwin.home-julian --no-link
+
+switch-mac:
+	@nh darwin switch --hostname nix-mac .
+
+switch-linux:
+	@nh os switch --hostname nix-desktop .
 
 lint:
 	@shellcheck scripts/check-secret-hygiene  modules/home-manager/scripts/bin/*

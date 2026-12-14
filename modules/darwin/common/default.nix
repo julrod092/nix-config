@@ -3,12 +3,15 @@
   userConfig,
   ...
 }: {
-  # Nix settings
-  nix = {
-    settings = {
-      experimental-features = "nix-command flakes pipe-operators";
+  # Shared daemon settings live in modules/shared/nix.nix.
+  nix.gc = {
+    automatic = true;
+    interval = {
+      Weekday = 0;
+      Hour = 3;
+      Minute = 0;
     };
-    optimise.automatic = true;
+    options = "--delete-older-than 14d";
   };
 
   # User configuration

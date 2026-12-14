@@ -1,17 +1,13 @@
-{lib, ...}: let
-  nixLanguage = import ./languages/nix.nix;
-  scalaLanguage = import ./languages/scala.nix;
-  rustLanguage = import ./languages/rust.nix;
-  goLanguage = import ./languages/go.nix;
-in {
+{lib, ...}: {
   imports = [
     ./common.nix
     ./editors/emacs
     ./editors/neovim
-    nixLanguage.module
-    scalaLanguage.module
-    rustLanguage.module
-    goLanguage.module
+    ./languages/nix.nix
+    ./languages/scala.nix
+    ./languages/rust.nix
+    ./languages/go.nix
+    ./languages/python.nix
   ];
 
   options.nh.programming = {
@@ -56,6 +52,11 @@ in {
         type = lib.types.bool;
         default = true;
         description = "Whether to install Go development tools.";
+      };
+      python.enable = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Whether to install Python development tools.";
       };
     };
   };

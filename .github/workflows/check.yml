@@ -18,8 +18,20 @@ jobs:
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes pipe-operators
+            extra-substituters = https://niri.cachix.org
+            extra-trusted-public-keys = niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964=
       - run: nix develop .#ci --command make format-check
       - run: nix develop .#ci --command make lint
       - run: nix develop .#ci --command make secret-check
       - run: nix flake check --no-build --all-systems
       - run: nix develop .#ci --command make build-linux
+
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes pipe-operators
+      - run: nix build .#checks.aarch64-darwin.nix-mac .#checks.aarch64-darwin.home-julian --no-link

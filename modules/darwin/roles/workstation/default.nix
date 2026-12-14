@@ -1,3 +1,6 @@
 {darwinModules, ...}: {
-  imports = ["${darwinModules}/common"];
+  imports = [
+    "${darwinModules}/common"
+    "${darwinModules}/homebrew"
+  ];
 }

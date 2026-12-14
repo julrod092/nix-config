@@ -2,6 +2,7 @@
   pkgs,
   lib,
   config,
+  inputs,
   ...
 }: let
   cfg = config.nh.programming;
@@ -10,7 +11,7 @@ in {
   config = lib.mkIf (cfg.enable && cfg.common.enable) {
     home.packages = with pkgs;
       [
-        unstable.jetbrains.idea
+        unstable.intellij-idea
         zulu21
         bash-language-server
         shellcheck
@@ -21,7 +22,6 @@ in {
         taplo
         vscode-langservers-extracted
         yaml-language-server
-        python3Packages.python-lsp-server
         yamlfmt
         yamllint
         treefmt
@@ -37,18 +37,18 @@ in {
         colima
         docker
         docker-compose
-        (expected-rev "5d5288fa1b2665243a1fd5dd99703077d25d4218" "${pkgs.stdenv.hostPlatform.system}").nodejs_24
+        nodejs_24
         unstable.awscli2
       ]
       ++ lib.lists.optionals (!isDarwin) [
         codecrafters-cli
         nodejs_26
-        python315
       ];
 
     home.file = {
-      "jdks/zulu8".source = pkgs.zulu8;
-      "jdks/zulu11".source = pkgs.zulu11;
+      # gtk2 is marked broken in nixpkgs 26.11; zulu8 only needs it for GUI support
+      "jdks/zulu8".source = pkgs.zulu8.override {gtkSupport = false;};
+      "jdks/zulu11".source = pkgs.zulu11.override {gtkSupport = false;};
       "jdks/zulu21".source = pkgs.zulu21;
       ".npmrc".text = "prefix=${config.home.homeDirectory}/.local\n";
     };
