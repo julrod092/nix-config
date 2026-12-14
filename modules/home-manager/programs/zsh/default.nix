@@ -4,7 +4,7 @@
   ...
 }: let
   systemRebuild =
-    if pkgs.stdenv.isDarwin
+    if pkgs.stdenv.hostPlatform.isDarwin
     then "sudo darwin-rebuild switch --flake ~/.nix-config#${hostname}"
     else "sudo nixos-rebuild switch --flake ~/.nix-config#${hostname}";
 in {

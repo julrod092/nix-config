@@ -1,45 +1,14 @@
 {
-  inputs,
-  outputs,
-  lib,
-  config,
   userConfig,
   pkgs,
   ...
 }: {
-  # Nixpkgs configuration
-  nixpkgs = {
-    overlays = [
-      outputs.overlays.unstable-packages
-    ];
-
-    config = {
-      allowUnfree = true;
-    };
-  };
-
-  # Register flake inputs for nix commands
-  nix.registry = lib.mapAttrs (_: flake: {inherit flake;}) (
-    lib.filterAttrs (_: lib.isType "flake") inputs
-  );
-
-  # Add inputs to legacy channels
-  # This allows nix-shell -p to work with flakes
-  nix.nixPath = [
-    "/etc/nix/path"
-    "nixpkgs=flake:nixpkgs"
-  ];
-  environment.etc =
-    lib.mapAttrs' (name: value: {
-      name = "nix/path/${name}";
-      value.source = value.flake;
-    })
-    config.nix.registry;
-
-  # Nix settings
-  nix.settings = {
-    experimental-features = "nix-command flakes pipe-operators";
-    auto-optimise-store = true;
+  # Weekly garbage collection; flake registry, caches and daemon settings
+  # live in modules/shared/nix.nix.
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
   };
 
   # Swap and memory management settings
@@ -58,7 +27,6 @@
       "splash"
       "rd.udev.log_level=3"
     ];
-    initrd.verbose = false;
     loader = {
       timeout = 10;
       systemd-boot = {

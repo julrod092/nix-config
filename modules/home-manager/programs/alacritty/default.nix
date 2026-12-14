@@ -23,7 +23,7 @@
 
       window = {
         decorations =
-          if pkgs.stdenv.isDarwin
+          if pkgs.stdenv.hostPlatform.isDarwin
           then "buttonless"
           else "none";
         dynamic_title = false;
@@ -45,7 +45,7 @@
 
       font = {
         size =
-          if pkgs.stdenv.isDarwin
+          if pkgs.stdenv.hostPlatform.isDarwin
           then 12
           else 9;
         normal = {

@@ -9,18 +9,14 @@
     "${nixosModules}/desktop/wayland-common"
   ];
 
-  nixpkgs.overlays = [
-    inputs.niri.overlays.niri
-  ];
-
   # Enable Niri
   programs.niri = {
     enable = true;
-    package = pkgs.niri-stable;
+    package = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-unstable;
   };
 
   # Enable Xwayland
-  environment.systemPackages = with pkgs; [
-    xwayland-satellite-stable
+  environment.systemPackages = [
+    inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.xwayland-satellite-unstable
   ];
 }
