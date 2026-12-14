@@ -2,10 +2,20 @@
   pkgs,
   lib,
   ...
-}: {
+}: let
+  # albert 35.2.0 fails with Qt 6.12.1: filetypeicon.cpp uses QFileInfo without
+  # including it. Drop this once nixpkgs/upstream fixes it.
+  albertPkg = pkgs.albert.overrideAttrs (old: {
+    postPatch =
+      (old.postPatch or "")
+      + ''
+        sed -i '1i #include <QFileInfo>' src/icon/filetypeicon.cpp
+      '';
+  });
+in {
   config = lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) {
     # Albert package
-    home.packages = [pkgs.albert];
+    home.packages = [albertPkg];
 
     # Source albert configuration from the home-manager store
     xdg.configFile."albert/config".text = ''
@@ -51,7 +61,7 @@
         After = ["graphical-session.target"];
       };
       Service = {
-        ExecStart = "${pkgs.albert}/bin/albert";
+        ExecStart = "${albertPkg}/bin/albert";
         Restart = "always";
         RestartSec = "0s";
       };
