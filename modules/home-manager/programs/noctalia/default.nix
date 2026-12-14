@@ -5,7 +5,14 @@
   ...
 }: let
   homeDir = "/home/${userConfig.name}";
-  noctaliaPackage = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  system = pkgs.stdenv.hostPlatform.system;
+  # noctalia-qs's Hyprland IPC module fails to compile against Qt 6.12.1
+  # (incomplete HyprlandWorkspace metatype). This host runs niri only, so build
+  # quickshell without Hyprland support. Drop once noctalia-qs fixes it upstream.
+  quickshell = inputs.noctalia.inputs.noctalia-qs.packages.${system}.default.overrideAttrs (old: {
+    cmakeFlags = (old.cmakeFlags or []) ++ [(pkgs.lib.cmakeBool "HYPRLAND" false)];
+  });
+  noctaliaPackage = inputs.noctalia.packages.${system}.default.override {inherit quickshell;};
   wallpaperPath = toString userConfig.wallpaper;
 in {
   imports = [
