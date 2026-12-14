@@ -6,11 +6,13 @@
 }: let
   homeDir = "/home/${userConfig.name}";
   system = pkgs.stdenv.hostPlatform.system;
-  # noctalia-qs's Hyprland IPC module fails to compile against Qt 6.12.1
-  # (incomplete HyprlandWorkspace metatype). This host runs niri only, so build
-  # quickshell without Hyprland support. Drop once noctalia-qs fixes it upstream.
+  # noctalia-qs predates upstream quickshell's Qt 6.12 fix (quickshell-mirror/quickshell
+  # #1002, issue #1235): the hyprland/i3/pipewire modules declared QObject pointers
+  # opaque, which Qt 6.12.1 rejects ("Meta Types must be fully defined"). The patch is
+  # that upstream commit (5d5d498) rebased onto the locked noctalia-qs rev.
+  # Drop once noctalia-qs picks up the fix.
   quickshell = inputs.noctalia.inputs.noctalia-qs.packages.${system}.default.overrideAttrs (old: {
-    cmakeFlags = (old.cmakeFlags or []) ++ [(pkgs.lib.cmakeBool "HYPRLAND" false)];
+    patches = (old.patches or []) ++ [../../../../patches/noctalia-qs-qt-6.12.patch];
   });
   noctaliaPackage = inputs.noctalia.packages.${system}.default.override {inherit quickshell;};
   wallpaperPath = toString userConfig.wallpaper;
