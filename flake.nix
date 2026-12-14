@@ -2,22 +2,22 @@
   description = "NixOS and nix-darwin workstation configurations";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     hardware.url = "github:nixos/nixos-hardware";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     catppuccin = {
-      url = "github:catppuccin/nix/release-26.05";
+      url = "github:catppuccin/nix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -63,10 +63,7 @@
       flake = false;
     };
 
-    # Pinned nixpkgs revision that provides the Node.js 24 used on macOS.
-    nixpkgs-nodejs24.url = "github:nixos/nixpkgs/5d5288fa1b2665243a1fd5dd99703077d25d4218";
-
-    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
 
     spacemacs = {
       url = "github:syl20bnr/spacemacs/a34310ecbbb85fa9a125caee8fba227af1f94fcf";

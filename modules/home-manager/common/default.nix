@@ -35,7 +35,7 @@
   home = {
     username = "${userConfig.name}";
     homeDirectory =
-      if pkgs.stdenv.isDarwin
+      if pkgs.stdenv.hostPlatform.isDarwin
       then "/Users/${userConfig.name}"
       else "/home/${userConfig.name}";
     sessionVariables = {
@@ -45,6 +45,9 @@
 
   # Catpuccin flavor and accent
   catppuccin = {
+    # Ports are enabled individually; keep auto-enrolment off.
+    autoEnable = false;
+    enable = true;
     flavor = "macchiato";
     accent = "lavender";
   };

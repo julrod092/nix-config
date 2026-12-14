@@ -11,7 +11,7 @@ in {
   config = lib.mkIf (cfg.enable && cfg.common.enable) {
     home.packages = with pkgs;
       [
-        unstable.jetbrains.idea
+        unstable.intellij-idea
         zulu21
         bash-language-server
         shellcheck
@@ -37,7 +37,7 @@ in {
         colima
         docker
         docker-compose
-        inputs.nixpkgs-nodejs24.legacyPackages.${pkgs.stdenv.hostPlatform.system}.nodejs_24
+        nodejs_24
         unstable.awscli2
       ]
       ++ lib.lists.optionals (!isDarwin) [
