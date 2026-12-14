@@ -4,6 +4,11 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+
+    # Exact nixpkgs revs that niri-flake / noctalia lock themselves to. Their newer
+    # nixos-unstable breaks them (libdisplay-info_0_2 removed; Qt 6.12 vs noctalia-qs).
+    nixpkgs-niri.url = "github:NixOS/nixpkgs/e72e4f299401a3689d4b3d5fc6496b11db7064eb";
+    nixpkgs-noctalia.url = "github:NixOS/nixpkgs/a799d3e3886da994fa307f817a6bc705ae538eeb";
     hardware.url = "github:nixos/nixos-hardware";
 
     home-manager = {
@@ -30,12 +35,12 @@
 
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell/legacy-v4";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-noctalia";
     };
 
     niri = {
       url = "github:sodiboo/niri-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-niri";
     };
 
     sops-nix = {

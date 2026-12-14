@@ -21,6 +21,8 @@ jobs:
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes pipe-operators
+            extra-substituters = https://niri.cachix.org
+            extra-trusted-public-keys = niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964=
       - run: nix flake update
       - run: nix develop .#ci --command make format-check
       - run: nix develop .#ci --command make lint

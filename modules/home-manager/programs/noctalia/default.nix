@@ -5,16 +5,7 @@
   ...
 }: let
   homeDir = "/home/${userConfig.name}";
-  system = pkgs.stdenv.hostPlatform.system;
-  # noctalia-qs predates upstream quickshell's Qt 6.12 fix (quickshell-mirror/quickshell
-  # #1002, issue #1235): the hyprland/i3/pipewire modules declared QObject pointers
-  # opaque, which Qt 6.12.1 rejects ("Meta Types must be fully defined"). The patch is
-  # that upstream commit (5d5d498) rebased onto the locked noctalia-qs rev.
-  # Drop once noctalia-qs picks up the fix.
-  quickshell = inputs.noctalia.inputs.noctalia-qs.packages.${system}.default.overrideAttrs (old: {
-    patches = (old.patches or []) ++ [../../../../patches/noctalia-qs-qt-6.12.patch];
-  });
-  noctaliaPackage = inputs.noctalia.packages.${system}.default.override {inherit quickshell;};
+  noctaliaPackage = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
   wallpaperPath = toString userConfig.wallpaper;
 in {
   imports = [

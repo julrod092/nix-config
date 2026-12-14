@@ -28,10 +28,12 @@
       connect-timeout = 5;
       warn-dirty = false;
 
-      substituters = ["https://nix-community.cachix.org"];
-      trusted-substituters = ["https://nix-community.cachix.org"];
+      # niri.cachix.org hosts prebuilt niri-flake packages (x86_64-linux only).
+      substituters = ["https://nix-community.cachix.org" "https://niri.cachix.org"];
+      trusted-substituters = ["https://nix-community.cachix.org" "https://niri.cachix.org"];
       trusted-public-keys = [
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+        "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
       ];
     };
   };

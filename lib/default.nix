@@ -12,7 +12,6 @@
   nixpkgsConfig.allowUnfree = true;
 
   overlays = [
-    inputs.niri.overlays.niri
     overlaySet.unstable-packages
   ];
 

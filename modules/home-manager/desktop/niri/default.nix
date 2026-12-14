@@ -23,8 +23,7 @@ in {
     ++ ["${nhModules}/desktop/wayland-common"];
 
   programs.niri = {
-    # niri-flake's own packages assert on libdisplay-info_0_2, removed from nixpkgs 26.11
-    package = pkgs.niri;
+    package = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-unstable;
 
     settings = {
       # Input
