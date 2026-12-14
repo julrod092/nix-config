@@ -46,8 +46,9 @@ in {
       ];
 
     home.file = {
-      "jdks/zulu8".source = pkgs.zulu8;
-      "jdks/zulu11".source = pkgs.zulu11;
+      # gtk2 is marked broken in nixpkgs 26.11; zulu8 only needs it for GUI support
+      "jdks/zulu8".source = pkgs.zulu8.override {gtkSupport = false;};
+      "jdks/zulu11".source = pkgs.zulu11.override {gtkSupport = false;};
       "jdks/zulu21".source = pkgs.zulu21;
       ".npmrc".text = "prefix=${config.home.homeDirectory}/.local\n";
     };

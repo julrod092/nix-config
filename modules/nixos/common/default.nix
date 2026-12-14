@@ -27,7 +27,6 @@
       "splash"
       "rd.udev.log_level=3"
     ];
-    initrd.verbose = false;
     loader = {
       timeout = 10;
       systemd-boot = {

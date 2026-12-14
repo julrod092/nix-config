@@ -16,7 +16,8 @@
   # Enable Niri
   programs.niri = {
     enable = true;
-    package = pkgs.niri-stable;
+    # niri-flake's own packages assert on libdisplay-info_0_2, removed from nixpkgs 26.11
+    package = pkgs.niri;
   };
 
   # Enable Xwayland
