@@ -17,7 +17,6 @@
     ../programs/zen
     ../programs/gpg
     ../programs/fzf
-    ../programs/albert
     ../programming
     ../scripts
     ../services/ssh

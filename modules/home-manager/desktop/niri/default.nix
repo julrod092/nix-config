@@ -215,18 +215,6 @@ in {
           open-floating = true;
         }
         {
-          matches = [{title = "^Albert$";}];
-          focus-ring.enable = false;
-          border.enable = false;
-          shadow.enable = false;
-          open-floating = true;
-          default-floating-position = {
-            x = 0;
-            y = 300;
-            relative-to = "top";
-          };
-        }
-        {
           matches = [{title = ''^.*is sharing (your screen|a window)\.$'';}];
           focus-ring.enable = false;
           border.enable = false;
@@ -261,10 +249,6 @@ in {
         "Mod+D" = {
           hotkey-overlay.title = "Open Noctalia Launcher";
           action.spawn = ["noctalia-shell" "ipc" "call" "launcher" "toggle"];
-        };
-        "Ctrl+Space" = {
-          hotkey-overlay.title = "Toggle Albert";
-          action.spawn = ["albert" "toggle"];
         };
 
         "Alt+Shift+V" = {
