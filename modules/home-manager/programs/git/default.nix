@@ -3,7 +3,19 @@
   pkgs,
   userConfig,
   ...
-}: {
+}: let
+  users = import ../../../../lib/users.nix;
+
+  # Identity + SSH key pairs, selected per repo location (darwin only).
+  personal = {
+    user.email = users.julrod.email;
+    core.sshCommand = "ssh -i ~/.ssh/personal-ssh -o IdentitiesOnly=yes";
+  };
+  work = {
+    user.email = users.julian.email;
+    core.sshCommand = "ssh -i ~/.ssh/ncl-github-com -o IdentitiesOnly=yes";
+  };
+in {
   # Install git via home-manager module
 
   programs = {
@@ -16,6 +28,20 @@
         };
         pull.rebase = "true";
       };
+      includes = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin [
+        {
+          condition = "gitdir:~/workspace/work/";
+          contents = work;
+        }
+        {
+          condition = "gitdir:~/workspace/personal/";
+          contents = personal;
+        }
+        {
+          condition = "gitdir:~/.nix-config/";
+          contents = personal;
+        }
+      ];
       signing = lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) {
         key = userConfig.gitKey;
         signByDefault = true;
