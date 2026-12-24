@@ -13,7 +13,7 @@
   };
   work = {
     user.email = users.julian.email;
-    core.sshCommand = "ssh -i ~/.ssh/ncl-github-com -o IdentitiesOnly=yes";
+    core.sshCommand = "ssh -F /dev/null -i ~/.ssh/ncl-github-com -o IdentitiesOnly=yes -o AddKeysToAgent=yes";
   };
 in {
   # Install git via home-manager module
@@ -30,11 +30,11 @@ in {
       };
       includes = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin [
         {
-          condition = "gitdir:~/workspace/work/";
+          condition = "gitdir:~/workspace/repositories/work/";
           contents = work;
         }
         {
-          condition = "gitdir:~/workspace/personal/";
+          condition = "gitdir:~/workspace/repositories/personal/";
           contents = personal;
         }
         {

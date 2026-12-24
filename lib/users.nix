@@ -11,7 +11,7 @@ in {
   inherit julrod;
   julian = {
     inherit (julrod) avatar fullName;
-    email = "jrodriguezrpo@pm.me";
+    email = "jandresrodriguez@nclcorp.com";
     gitKey = "";
     name = "julian";
   };
