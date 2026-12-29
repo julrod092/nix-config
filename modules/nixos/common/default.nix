@@ -104,7 +104,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
     };
 
     # Enable PC/SC daemon for YubiKey support

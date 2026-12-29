@@ -5,227 +5,180 @@
   ...
 }: let
   homeDir = "/home/${userConfig.name}";
-  noctaliaPackage = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
   wallpaperPath = toString userConfig.wallpaper;
 in {
   imports = [
     inputs.noctalia.homeModules.default
   ];
 
-  programs.noctalia-shell = {
+  programs.noctalia = {
     enable = true;
-    package = noctaliaPackage;
+
+    # Started by a systemd user unit ordered after niri.service.
+    systemd.enable = true;
+
+    # Helpers used by the screen_recorder plugin.
+    extraPackages = [pkgs.gpu-screen-recorder pkgs.slurp];
+
     settings = {
-      settingsVersion = 59;
+      shell = {
+        avatar_path = toString userConfig.avatar;
+        telemetry_enabled = false;
+        animation.enabled = false;
+        clipboard_enabled = true;
+
+        launcher = {
+          layout = "full";
+          default_view = "all";
+          categories = false;
+          app_grid = false;
+        };
+
+        panel = {
+          transparency_mode = "solid";
+          control_center_placement = "attached";
+        };
+      };
 
       audio = {
-        volumeOverdrive = false;
-        volumeFeedback = false;
+        enable_overdrive = false;
+        enable_sounds = false;
+        enable_volume_sounds = false;
+        enable_notification_sounds = false;
       };
 
-      bar = {
-        barType = "floating";
-        position = "top";
-        density = "default";
-        showOutline = false;
-        showCapsule = true;
-        capsuleOpacity = 1.0;
-        capsuleColorKey = "none";
-        widgetSpacing = 6;
-        contentPadding = 8;
-        backgroundOpacity = 0.0;
-        marginVertical = 6;
-        marginHorizontal = 6;
-        frameRadius = 12;
-        displayMode = "always_visible";
-        showOnWorkspaceSwitch = true;
-        widgets = {
-          left = [
-            {
-              id = "Workspace";
-              labelMode = "name";
-              hideUnoccupied = true;
-              characterCount = 2;
-              showLabelsOnlyWhenOccupied = true;
-              focusedColor = "primary";
-              occupiedColor = "secondary";
-              emptyColor = "secondary";
-              pillSize = 0.6;
-              fontWeight = "bold";
-              iconScale = 0.8;
-              colorizeIcons = false;
-              showApplications = false;
-              showApplicationsHover = false;
-            }
-          ];
-          center = [
-            {
-              id = "Clock";
-              formatHorizontal = "HH:mm ddd, MMM dd";
-              formatVertical = "HH\\nmm";
-              tooltipFormat = "HH:mm dddd, MMMM dd";
-            }
-          ];
-          right = [
-            {
-              id = "Tray";
-              drawerEnabled = true;
-            }
-            {
-              id = "KeyboardLayout";
-              displayMode = "always";
-              showIcon = true;
-            }
-            {
-              id = "Network";
-              displayMode = "icon";
-            }
-            {
-              id = "Volume";
-              displayMode = "icon";
-            }
-            {
-              id = "NotificationHistory";
-              hideWhenZeroUnread = false;
-            }
-            {
-              id = "Battery";
-              displayMode = "graphic-clean";
-              hideIfNotDetected = true;
-            }
-            {
-              id = "CustomButton";
-              icon = "video";
-              showIcon = true;
-              hideMode = "alwaysExpanded";
-              leftClickExec = "noctalia-shell ipc call plugin togglePanel screen-recorder";
-              generalTooltipText = "Screen Recorder";
-            }
-            {
-              id = "ControlCenter";
-              icon = "noctalia";
-            }
-          ];
-        };
-      };
+      brightness.enable_ddcutil = false;
 
-      general = {
-        avatarImage = "${userConfig.avatar}";
-        telemetryEnabled = false;
-        animationDisabled = true;
-        showChangelogOnStartup = false;
-        enableShadows = false;
-        enableBlurBehind = true;
-        lockScreenBlur = 0.0;
-        lockScreenTint = 0.0;
-        lockScreenAnimations = false;
-        keybinds = {
-          keyUp = ["Up" "Ctrl+K"];
-          keyDown = ["Down" "Ctrl+J"];
-          keyLeft = ["Left" "Ctrl+H"];
-          keyRight = ["Right" "Ctrl+L"];
-          keyEnter = ["Return" "Enter"];
-          keyEscape = ["Esc"];
-        };
-      };
-
-      ui = {
-        panelBackgroundOpacity = 1.0;
-        panelsAttachedToBar = true;
-        settingsPanelMode = "attached";
-      };
-
-      location = {
-        name = "El Carmen de Viboral";
-        autoLocate = false;
-        weatherEnabled = false;
-      };
-
-      notifications = {
-        enabled = true;
-        backgroundOpacity = 1.0;
-        overlayLayer = true;
-        location = "top_right";
-        sounds = {
-          enabled = false;
-          volume = 0.5;
-        };
+      notification = {
+        enable_daemon = true;
+        background_opacity = 1.0;
+        layer = "overlay";
       };
 
       osd = {
-        location = "top_right";
-        overlayLayer = true;
-        backgroundOpacity = 1.0;
+        position = "top_right";
+        background_opacity = 1.0;
       };
 
-      brightness = {
-        enableDdcSupport = false;
+      lockscreen = {
+        enabled = true;
+        blur_intensity = 0.0;
+        tint_intensity = 0.0;
+        transition = [];
       };
 
-      colorSchemes = {
-        predefinedScheme = "Noctalia (default)";
-        darkMode = true;
-        schedulingMode = "off";
-        manualSunrise = "06:30";
-        manualSunset = "18:30";
-        syncGsettings = true;
+      location = {
+        auto_locate = false;
+        address = "El Carmen de Viboral";
       };
 
-      nightLight = {
+      weather.enabled = false;
+
+      theme = {
+        mode = "dark";
+        source = "builtin";
+        builtin = "Noctalia";
+      };
+
+      nightlight = {
         enabled = false;
-        forced = false;
-        autoSchedule = false;
-        dayTemp = "6500";
-        nightTemp = "4000";
-        manualSunrise = "06:30";
-        manualSunset = "18:30";
-      };
-
-      appLauncher = {
-        enableClipboardHistory = false;
-        autoPasteClipboard = false;
-        showCategories = false;
-        iconMode = "tabler";
-        viewMode = "list";
-        terminalCommand = "alacritty -e";
-      };
-
-      controlCenter = {
-        position = "close_to_bar_button";
-        shortcuts = {
-          left = [
-            {id = "Network";}
-            {id = "Bluetooth";}
-            {id = "Notifications";}
-          ];
-          right = [
-            {id = "PowerProfile";}
-            {id = "KeepAwake";}
-            {id = "NightLight";}
-          ];
-        };
+        force = false;
+        temperature_day = 6500;
+        temperature_night = 4000;
       };
 
       wallpaper = {
         enabled = true;
-        overviewEnabled = false;
+        fill_mode = "crop";
+        fill_color = "#000000";
+        transition = [];
+        transition_duration = 0;
+        transition_on_startup = false;
         directory = "${homeDir}/Pictures/Wallpapers";
-        automationEnabled = false;
-        fillMode = "crop";
-        fillColor = "#000000";
-        transitionDuration = 0;
-        transitionType = ["none"];
-        skipStartupTransition = true;
-        transitionEdgeSmoothness = 0.05;
+        default.path = wallpaperPath;
+        automation.enabled = false;
       };
 
-      hooks = {
-        enabled = true;
-        startup = "noctalia-shell ipc call wallpaper set ${wallpaperPath} all";
+      # Blurred, tinted copy of the wallpaper shown in niri's overview
+      # (pairs with the layer-rule in the niri configuration).
+      backdrop.enabled = true;
+
+      dock.enabled = false;
+
+      bar.main = {
+        layer = "top";
+        position = "top";
+        background_opacity = 0.0;
+        radius = 12;
+        margin_ends = 6;
+        margin_edge = 6;
+        padding = 8;
+        widget_spacing = 6;
+        shadow = false;
+        capsule = true;
+        capsule_opacity = 1.0;
+        auto_hide = false;
+
+        start = ["workspaces"];
+        center = ["clock"];
+        end = [
+          "tray"
+          "keyboard_layout"
+          "network"
+          "volume"
+          "notifications"
+          "battery"
+          "screen_recorder"
+          "control-center"
+        ];
       };
 
-      dock = {
-        enabled = false;
+      widget = {
+        workspaces = {
+          style = "regular";
+          show_labels = true;
+          label_source = "name";
+          max_label_chars = 2;
+          labels_only_when_occupied = true;
+          hide_when_empty = true;
+          pill_scale = 0.6;
+          focused_color = "primary";
+          occupied_color = "secondary";
+          empty_color = "secondary";
+        };
+
+        clock = {
+          format = "{:%H:%M %a, %b %d}";
+          vertical_format = "{:%H\n%M}";
+          tooltip_format = "{:%H:%M %A, %B %d}";
+        };
+
+        tray.drawer = true;
+
+        keyboard_layout.show_glyph = true;
+
+        notifications.hide_when_no_unread = false;
+
+        screen_recorder = {
+          type = "custom_button";
+          glyph = "video";
+          tooltip = "Screen Recorder";
+          actions.left = "plugin noctalia/screen_recorder:service all toggle";
+        };
+      };
+
+      # Screen recorder plugin, pinned through flake.lock.
+      plugins = {
+        enabled = ["noctalia/screen_recorder"];
+        auto_update = "none";
+        source = [
+          {
+            name = "official";
+            kind = "path";
+            location = "${inputs.noctalia-plugins}";
+            enabled = true;
+          }
+        ];
       };
     };
   };
