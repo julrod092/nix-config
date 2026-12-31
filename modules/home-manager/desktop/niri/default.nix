@@ -66,9 +66,10 @@ in {
       };
 
       # General
-      spawn-at-startup = [
-        {argv = ["noctalia-shell"];}
-      ];
+      # Noctalia is started by its systemd user unit (programs.noctalia.systemd).
+
+      # Allows notification actions and window activation from Noctalia.
+      debug.honor-xdg-activation-with-invalid-serial = [];
 
       prefer-no-csd = true;
       hotkey-overlay.skip-at-startup = true;
@@ -137,6 +138,13 @@ in {
 
       # Window rules
       window-rules = [
+        # Floating Noctalia settings window.
+        {
+          matches = [{app-id = "^dev\\.noctalia\\.Noctalia$";}];
+          open-floating = true;
+          default-column-width = {fixed = 1080;};
+          default-window-height = {fixed = 920;};
+        }
         {
           geometry-corner-radius = let
             r = 8.0;
@@ -247,12 +255,12 @@ in {
 
         "Mod+D" = {
           hotkey-overlay.title = "Open Noctalia Launcher";
-          action.spawn = ["noctalia-shell" "ipc" "call" "launcher" "toggle"];
+          action.spawn = ["noctalia" "msg" "panel-toggle" "launcher"];
         };
 
         "Alt+Shift+V" = {
           hotkey-overlay.title = "Clipboard History";
-          action.spawn = ["noctalia-shell" "ipc" "call" "launcher" "clipboard"];
+          action.spawn = ["noctalia" "msg" "panel-toggle" "clipboard"];
         };
         "Mod+Shift+C" = {
           hotkey-overlay.title = "Color Picker";
@@ -268,56 +276,56 @@ in {
         };
         "Mod+Shift+R" = {
           hotkey-overlay.title = "Toggle Screen Recording";
-          action.spawn = ["noctalia-shell" "ipc" "call" "plugin" "togglePanel" "screen-recorder"];
+          action.spawn = ["noctalia" "msg" "plugin" "noctalia/screen_recorder:service" "all" "toggle"];
         };
         "Ctrl+Alt+L" = {
           hotkey-overlay.title = "Lock Screen";
-          action.spawn = ["noctalia-shell" "ipc" "call" "lockScreen" "lock"];
+          action.spawn = ["noctalia" "msg" "session" "lock"];
         };
         "Mod+C" = {
           hotkey-overlay.title = "Toggle Control Center";
-          action.spawn = ["noctalia-shell" "ipc" "call" "controlCenter" "toggle"];
+          action.spawn = ["noctalia" "msg" "panel-toggle" "control-center"];
         };
         "Mod+N" = {
           hotkey-overlay.title = "Toggle Notifications";
-          action.spawn = ["noctalia-shell" "ipc" "call" "notifications" "toggleHistory"];
+          action.spawn = ["noctalia" "msg" "panel-toggle" "control-center" "notifications"];
         };
         "Mod+Shift+Backspace" = {
           hotkey-overlay.title = "Clear Notifications";
-          action.spawn = ["noctalia-shell" "ipc" "call" "notifications" "clear"];
+          action.spawn = ["noctalia" "msg" "notification-clear-history"];
         };
 
         "XF86MonBrightnessUp" = {
           allow-when-locked = true;
-          action.spawn = ["noctalia-shell" "ipc" "call" "brightness" "increase"];
+          action.spawn = ["noctalia" "msg" "brightness-up"];
         };
         "XF86MonBrightnessDown" = {
           allow-when-locked = true;
-          action.spawn = ["noctalia-shell" "ipc" "call" "brightness" "decrease"];
+          action.spawn = ["noctalia" "msg" "brightness-down"];
         };
         "XF86AudioRaiseVolume" = {
           allow-when-locked = true;
-          action.spawn = ["noctalia-shell" "ipc" "call" "volume" "increase"];
+          action.spawn = ["noctalia" "msg" "volume-up"];
         };
         "XF86AudioLowerVolume" = {
           allow-when-locked = true;
-          action.spawn = ["noctalia-shell" "ipc" "call" "volume" "decrease"];
+          action.spawn = ["noctalia" "msg" "volume-down"];
         };
         "XF86AudioMute" = {
           allow-when-locked = true;
-          action.spawn = ["noctalia-shell" "ipc" "call" "volume" "muteOutput"];
+          action.spawn = ["noctalia" "msg" "volume-mute"];
         };
         "Shift+XF86AudioRaiseVolume" = {
           allow-when-locked = true;
-          action.spawn = ["noctalia-shell" "ipc" "call" "volume" "increaseInput"];
+          action.spawn = ["noctalia" "msg" "mic-volume-up"];
         };
         "Shift+XF86AudioLowerVolume" = {
           allow-when-locked = true;
-          action.spawn = ["noctalia-shell" "ipc" "call" "volume" "decreaseInput"];
+          action.spawn = ["noctalia" "msg" "mic-volume-down"];
         };
         "XF86AudioMicMute" = {
           allow-when-locked = true;
-          action.spawn = ["noctalia-shell" "ipc" "call" "volume" "muteInput"];
+          action.spawn = ["noctalia" "msg" "mic-mute"];
         };
 
         "Mod+Q" = {
